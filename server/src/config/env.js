@@ -5,13 +5,43 @@ import 'dotenv/config'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const serverRoot = path.resolve(__dirname, '../..')
 
-const parseAllowedOrigins = (value) =>
-  (value || '')
+const DEV_DEFAULT_ORIGINS = ['http://localhost:5173']
+
+/**
+ * Normalizes an origin URL (trims whitespace/quotes, removes trailing slashes/paths,
+ * lowercases scheme and host). Rejects wildcard "*" because credentials are enabled.
+ */
+export const normalizeOrigin = (value) => {
+  if (typeof value !== 'string') return ''
+  const cleaned = value.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '')
+  if (!cleaned || cleaned === '*') return ''
+
+  try {
+    const parsed = new URL(cleaned)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return ''
+    }
+    return parsed.origin.toLowerCase()
+  } catch {
+    return ''
+  }
+}
+
+const parseAllowedOrigins = (value, isProduction) => {
+  const configured = (value || '')
     .split(',')
-    .map((origin) => origin.trim())
+    .map(normalizeOrigin)
     .filter(Boolean)
 
+  if (!isProduction) {
+    return Array.from(new Set([...configured, ...DEV_DEFAULT_ORIGINS]))
+  }
+
+  return Array.from(new Set(configured))
+}
+
 const nodeEnv = process.env.NODE_ENV || 'development'
+const isProduction = nodeEnv === 'production'
 const maxReportMb = Number.parseFloat(process.env.MAX_REPORT_FILE_SIZE_MB)
 const resolvedMaxReportMb =
   Number.isFinite(maxReportMb) && maxReportMb > 0 && maxReportMb <= 25
@@ -24,11 +54,11 @@ const resolvedMaxReportMb =
  */
 export const env = {
   NODE_ENV: nodeEnv,
-  IS_PRODUCTION: nodeEnv === 'production',
+  IS_PRODUCTION: isProduction,
   PORT: Number.parseInt(process.env.PORT, 10) || 5000,
   MONGODB_URI: process.env.MONGODB_URI || '',
   CLIENT_URL: process.env.CLIENT_URL || '',
-  ALLOWED_ORIGINS: parseAllowedOrigins(process.env.CLIENT_URL),
+  ALLOWED_ORIGINS: parseAllowedOrigins(process.env.CLIENT_URL, isProduction),
   JWT_SECRET: process.env.JWT_SECRET || '',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',

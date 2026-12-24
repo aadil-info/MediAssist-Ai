@@ -1,7 +1,7 @@
 import cors from 'cors'
 import express from 'express'
 import helmet from 'helmet'
-import { env } from './config/env.js'
+import { env, normalizeOrigin } from './config/env.js'
 import { errorHandler } from './middleware/error.middleware.js'
 import { notFoundHandler } from './middleware/notFound.middleware.js'
 import { sanitizeRequest } from './middleware/sanitize.middleware.js'
@@ -33,32 +33,38 @@ app.use(
   })
 )
 
-// Warn if CLIENT_URL is not configured in environment variables
+// Warn if CLIENT_URL is not configured or contains only invalid/wildcard entries
 if (env.ALLOWED_ORIGINS.length === 0) {
-  console.warn('[CORS] CLIENT_URL is not set. Cross-origin browser requests will be blocked.')
+  console.warn('[CORS] No valid origins configured in CLIENT_URL. Cross-origin browser requests will be blocked.')
 }
 
-// Strict CORS configuration driven by CLIENT_URL environment variable
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow non-browser requests with no Origin header (curl, server-to-server)
-      if (!origin) {
-        return callback(null, true)
-      }
+// Strict CORS configuration driven by CLIENT_URL (never allows wildcard with credentials)
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser requests with no Origin header (curl, server-to-server)
+    if (!origin) {
+      return callback(null, true)
+    }
 
-      if (env.ALLOWED_ORIGINS.includes(origin)) {
-        return callback(null, true)
-      }
+    const normalizedOrigin = normalizeOrigin(origin)
+    if (normalizedOrigin && env.ALLOWED_ORIGINS.includes(normalizedOrigin)) {
+      return callback(null, true)
+    }
 
-      return callback(new ApiError(403, 'Origin not allowed by CORS policy'))
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    maxAge: 600,
-  })
-)
+    console.warn(`[CORS] Blocked origin: ${origin}`)
+    return callback(new ApiError(403, 'Origin not allowed by CORS policy'))
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
+  maxAge: 600,
+}
+
+const corsMiddleware = cors(corsOptions)
+app.use(corsMiddleware)
+// Explicit Express 5 preflight support for all API routes
+app.options('/api/{*splat}', corsMiddleware)
 
 // Parse incoming JSON / form payloads with tight body size limits
 app.use(express.json({ limit: '200kb' }))
