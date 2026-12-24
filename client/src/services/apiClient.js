@@ -2,11 +2,21 @@ import axios from 'axios'
 import { getStoredToken } from '@/utils/tokenStorage'
 
 /**
- * Normalizes VITE_API_URL so values like "http://localhost:5000" and
- * "http://localhost:5000/api" both resolve cleanly to "<origin>/api".
+ * Normalizes VITE_API_URL so values like "https://example.com" and
+ * "https://example.com/api" both resolve cleanly to "<origin>/api".
+ * Falls back to http://localhost:5000 only in local Vite development.
  */
 function resolveApiBaseUrl() {
-  const rawUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000').trim()
+  const configuredUrl = (import.meta.env.VITE_API_URL || '').trim()
+  const rawUrl = configuredUrl || (import.meta.env.DEV ? 'http://localhost:5000' : '')
+
+  if (!rawUrl) {
+    console.error(
+      'Missing VITE_API_URL environment variable. Set it in your deployment settings (for example, Vercel) and redeploy.'
+    )
+    return '/api'
+  }
+
   const withoutTrailingSlash = rawUrl.replace(/\/+$/, '')
 
   if (withoutTrailingSlash.endsWith('/api')) {
