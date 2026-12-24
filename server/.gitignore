@@ -6,4 +6,5 @@ node_modules/
 npm-debug.log*
 coverage/
 storage/
+scripts/createAdmin.js
 .DS_Store
