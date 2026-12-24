@@ -12,10 +12,16 @@ import {
 } from '@/utils/tokenStorage'
 import { AuthContext } from './authContextObject'
 
+const VALID_ROLES = new Set(['patient', 'doctor', 'admin'])
+
+const isValidUser = (candidate) =>
+  Boolean(candidate && candidate.id && VALID_ROLES.has(candidate.role))
+
 /**
  * Manages authentication state, session restoration via GET /api/auth/me,
  * login/register actions, logout, and automatic expired-session cleanup.
- * Only the JWT token is persisted in sessionStorage; user profile stays in memory.
+ * Only the JWT token is persisted in sessionStorage; user profile stays in memory
+ * and is always verified against the backend.
  */
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => getStoredToken())
@@ -62,7 +68,12 @@ export function AuthProvider({ children }) {
       try {
         const result = await fetchCurrentUserRequest()
         if (!isMounted) return
-        setUser(result?.data?.user || null)
+        const restoredUser = result?.data?.user
+        if (!isValidUser(restoredUser)) {
+          clearSession('Your session is no longer valid. Please sign in again.')
+          return
+        }
+        setUser(restoredUser)
         setToken(storedToken)
       } catch (error) {
         if (!isMounted) return
@@ -92,7 +103,7 @@ export function AuthProvider({ children }) {
     const nextToken = result?.data?.token
     const nextUser = result?.data?.user
 
-    if (!nextToken || !nextUser) {
+    if (!nextToken || !isValidUser(nextUser)) {
       throw new Error('Unexpected authentication response from server.')
     }
 
@@ -109,7 +120,7 @@ export function AuthProvider({ children }) {
     const nextToken = result?.data?.token
     const nextUser = result?.data?.user
 
-    if (!nextToken || !nextUser) {
+    if (!nextToken || !isValidUser(nextUser)) {
       throw new Error('Unexpected registration response from server.')
     }
 

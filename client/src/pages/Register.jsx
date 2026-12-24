@@ -14,7 +14,7 @@ import { BrandLogo } from '@/components/common'
 import { Alert, Badge, Button, Card, Container, Input, Select } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { extractApiError } from '@/services/apiClient'
-import { ROUTES } from '@/utils/constants'
+import { getDashboardRouteByRole, ROUTES } from '@/utils/constants'
 import { PUBLIC_ROLES, validateRegisterForm } from '@/utils/validators'
 
 const INITIAL_FORM = {
@@ -122,7 +122,12 @@ export function Register() {
                 </Alert>
 
                 <div className="mt-6 flex flex-col gap-2.5">
-                  <Button to={ROUTES.DASHBOARD} variant="teal" size="md" className="w-full">
+                  <Button
+                    to={getDashboardRouteByRole(registeredUser.role)}
+                    variant="teal"
+                    size="md"
+                    className="w-full"
+                  >
                     Go to Dashboard
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>

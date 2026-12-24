@@ -5,7 +5,11 @@ import { BrandLogo } from '@/components/common'
 import { Alert, Badge, Button, Card, Container, Input } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { extractApiError } from '@/services/apiClient'
-import { ROUTES } from '@/utils/constants'
+import {
+  getDashboardRouteByRole,
+  isRouteAllowedForRole,
+  ROUTES,
+} from '@/utils/constants'
 import { validateLoginForm } from '@/utils/validators'
 
 const INITIAL_FORM = {
@@ -34,15 +38,9 @@ export function Login() {
   const [apiError, setApiError] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const getDefaultDashboard = (role) => {
-    if (role === 'admin') return ROUTES.ADMIN_DASHBOARD
-    if (role === 'doctor') return ROUTES.DOCTOR_DASHBOARD
-    return ROUTES.DASHBOARD
-  }
-
   useEffect(() => {
     if (!isInitializing && isAuthenticated) {
-      navigate(getDefaultDashboard(user?.role), { replace: true })
+      navigate(getDashboardRouteByRole(user?.role), { replace: true })
     }
   }, [isAuthenticated, isInitializing, navigate, user?.role])
 
@@ -76,7 +74,10 @@ export function Login() {
 
     try {
       const signedInUser = await login(formValues)
-      const target = location.state?.from || getDefaultDashboard(signedInUser?.role)
+      const requestedFrom = location.state?.from
+      const target = isRouteAllowedForRole(requestedFrom, signedInUser?.role)
+        ? requestedFrom
+        : getDashboardRouteByRole(signedInUser?.role)
       navigate(target, { replace: true })
     } catch (error) {
       setApiError(extractApiError(error, 'Unable to sign in. Please try again.'))

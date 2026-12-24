@@ -6,7 +6,7 @@ import { Button, Container } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { useScrolled } from '@/hooks/useScrolled'
 import { cn } from '@/utils/cn'
-import { ROUTES } from '@/utils/constants'
+import { getDashboardRouteByRole, ROUTES } from '@/utils/constants'
 import { NAV_LINKS } from '@/utils/landingData'
 
 function NavItem({ item, onClick, className }) {
@@ -39,12 +39,7 @@ export function Navbar() {
   const isScrolled = useScrolled(8)
   const navigate = useNavigate()
   const { isAuthenticated, user, logout } = useAuth()
-  const dashboardRoute =
-    user?.role === 'admin'
-      ? ROUTES.ADMIN_DASHBOARD
-      : user?.role === 'doctor'
-        ? ROUTES.DOCTOR_DASHBOARD
-        : ROUTES.DASHBOARD
+  const dashboardRoute = getDashboardRouteByRole(user?.role)
 
   const closeMenu = () => setMobileOpen(false)
 
