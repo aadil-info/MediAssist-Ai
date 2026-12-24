@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { AdminNavbar, AdminSidebar } from '@/components/admin'
+import { ConfirmLogoutModal } from '@/components/common'
 import { StatCard } from '@/components/dashboard'
 import { Alert, Badge, Card } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
@@ -181,11 +182,18 @@ export function AdminDashboard() {
   const navigate = useNavigate()
   const [activeSection, setActiveSection] = useState('overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false)
 
   const currentNav =
     ADMIN_SECTIONS.find((item) => item.id === activeSection) || ADMIN_SECTIONS[0]
 
-  const handleLogout = () => {
+  const handleRequestLogout = () => {
+    setSidebarOpen(false)
+    setLogoutModalOpen(true)
+  }
+
+  const handleConfirmLogout = () => {
+    setLogoutModalOpen(false)
     logout()
     navigate(ROUTES.LOGIN, { replace: true })
   }
@@ -210,7 +218,7 @@ export function AdminDashboard() {
       <AdminSidebar
         activeSection={activeSection}
         onSelectSection={setActiveSection}
-        onLogout={handleLogout}
+        onLogout={handleRequestLogout}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
@@ -221,13 +229,19 @@ export function AdminDashboard() {
           subtitle={currentNav.subtitle}
           user={user}
           onOpenSidebar={() => setSidebarOpen(true)}
-          onLogout={handleLogout}
+          onLogout={handleRequestLogout}
         />
 
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
           {renderSection()}
         </main>
       </div>
+
+      <ConfirmLogoutModal
+        isOpen={logoutModalOpen}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   )
 }

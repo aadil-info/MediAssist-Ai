@@ -14,7 +14,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { BrandLogo } from '@/components/common'
+import { BrandLogo, ConfirmLogoutModal } from '@/components/common'
 import { DashboardNavbar, StatCard } from '@/components/dashboard'
 import { Alert, Badge, Button, Card } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
@@ -67,6 +67,7 @@ export function DoctorDashboard() {
   const navigate = useNavigate()
 
   const [activeTab, setActiveTab] = useState('appointments')
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false)
   const [doctor, setDoctor] = useState(null)
   const [profileForm, setProfileForm] = useState(EMPTY_PROFILE)
   const [availability, setAvailability] = useState([])
@@ -207,7 +208,12 @@ export function DoctorDashboard() {
     }
   }
 
-  const handleLogout = () => {
+  const handleRequestLogout = () => {
+    setLogoutModalOpen(true)
+  }
+
+  const handleConfirmLogout = () => {
+    setLogoutModalOpen(false)
     logout()
     navigate(ROUTES.LOGIN, { replace: true })
   }
@@ -226,7 +232,7 @@ export function DoctorDashboard() {
               Doctor Portal
             </Badge>
           </div>
-          <Button variant="outline" size="sm" onClick={handleLogout}>
+          <Button variant="outline" size="sm" onClick={handleRequestLogout}>
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Logout
           </Button>
@@ -241,7 +247,7 @@ export function DoctorDashboard() {
           }
           user={user}
           onOpenSidebar={() => {}}
-          onLogout={handleLogout}
+          onLogout={handleRequestLogout}
         />
 
         <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
@@ -663,6 +669,12 @@ export function DoctorDashboard() {
           )}
         </main>
       </div>
+
+      <ConfirmLogoutModal
+        isOpen={logoutModalOpen}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   )
 }

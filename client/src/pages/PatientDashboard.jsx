@@ -13,6 +13,7 @@ import {
   Stethoscope,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { ConfirmLogoutModal } from '@/components/common'
 import {
   AppointmentCard,
   DashboardNavbar,
@@ -301,6 +302,7 @@ export function PatientDashboard() {
 
   const [activeSection, setActiveSection] = useState(DASHBOARD_SECTIONS.OVERVIEW)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false)
   const [overviewRefreshKey, setOverviewRefreshKey] = useState(0)
 
   const refreshOverview = () => setOverviewRefreshKey((k) => k + 1)
@@ -309,7 +311,13 @@ export function PatientDashboard() {
     SIDEBAR_NAV_ITEMS.find((item) => item.id === activeSection) ||
     SIDEBAR_NAV_ITEMS[0]
 
-  const handleLogout = () => {
+  const handleRequestLogout = () => {
+    setSidebarOpen(false)
+    setLogoutModalOpen(true)
+  }
+
+  const handleConfirmLogout = () => {
+    setLogoutModalOpen(false)
     logout()
     navigate(ROUTES.LOGIN, { replace: true })
   }
@@ -383,7 +391,7 @@ export function PatientDashboard() {
       <Sidebar
         activeSection={activeSection}
         onSelectSection={setActiveSection}
-        onLogout={handleLogout}
+        onLogout={handleRequestLogout}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
@@ -394,13 +402,19 @@ export function PatientDashboard() {
           subtitle={currentNav.subtitle}
           user={user}
           onOpenSidebar={() => setSidebarOpen(true)}
-          onLogout={handleLogout}
+          onLogout={handleRequestLogout}
         />
 
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
           {renderSection()}
         </main>
       </div>
+
+      <ConfirmLogoutModal
+        isOpen={logoutModalOpen}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   )
 }

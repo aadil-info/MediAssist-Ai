@@ -6,6 +6,8 @@ const VARIANT_STYLES = {
     'bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:outline-brand-600',
   teal:
     'bg-teal-600 text-white shadow-sm hover:bg-teal-700 focus-visible:outline-teal-600',
+  danger:
+    'bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus-visible:outline-rose-600',
   secondary:
     'bg-brand-50 text-brand-700 hover:bg-brand-100 focus-visible:outline-brand-600',
   outline:
