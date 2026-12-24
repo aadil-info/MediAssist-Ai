@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useToast } from '@/hooks/useToast'
 import { extractApiError, setUnauthorizedHandler } from '@/services/apiClient'
 import {
   fetchCurrentUserRequest,
@@ -24,15 +25,23 @@ const isValidUser = (candidate) =>
  * and is always verified against the backend.
  */
 export function AuthProvider({ children }) {
+  const { showToast } = useToast()
   const [token, setToken] = useState(() => getStoredToken())
   const [user, setUser] = useState(null)
   const [isInitializing, setIsInitializing] = useState(() => Boolean(getStoredToken()))
   const [sessionMessage, setSessionMessage] = useState('')
 
+  // Keep a ref to the latest user so intentional logout always reads the real name
+  const userRef = useRef(user)
+  useEffect(() => {
+    userRef.current = user
+  }, [user])
+
   const clearSession = useCallback((message = '') => {
     clearStoredToken()
     setToken(null)
     setUser(null)
+    userRef.current = null
     if (message) {
       setSessionMessage(message)
     }
@@ -110,9 +119,19 @@ export function AuthProvider({ children }) {
     setStoredToken(nextToken)
     setToken(nextToken)
     setUser(nextUser)
+    userRef.current = nextUser
+
+    const displayName = nextUser.name?.trim() || 'there'
+    showToast({
+      id: 'auth-login',
+      type: 'success',
+      title: 'Login Successful',
+      message: `Welcome back, ${displayName}! 👋`,
+      duration: 3500,
+    })
 
     return nextUser
-  }, [])
+  }, [showToast])
 
   const register = useCallback(async (payload) => {
     setSessionMessage('')
@@ -127,16 +146,29 @@ export function AuthProvider({ children }) {
     setStoredToken(nextToken)
     setToken(nextToken)
     setUser(nextUser)
+    userRef.current = nextUser
 
     return nextUser
   }, [])
 
   const logout = useCallback(() => {
+    const activeUser = userRef.current
+    const displayName = activeUser?.name?.trim() || 'there'
+
     clearStoredToken()
     setToken(null)
     setUser(null)
+    userRef.current = null
     setSessionMessage('')
-  }, [])
+
+    showToast({
+      id: 'auth-logout',
+      type: 'neutral',
+      title: 'Logged Out',
+      message: `Goodbye, ${displayName}! 👋`,
+      duration: 3500,
+    })
+  }, [showToast])
 
   const value = useMemo(
     () => ({
