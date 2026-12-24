@@ -1,14 +1,13 @@
 import { LogOut, Menu } from 'lucide-react'
 import { NotificationCenter } from '@/components/dashboard'
+import { ProfileAvatar } from '@/components/profile'
 import { Badge, Button } from '@/components/ui'
-import { getInitials } from '@/utils/dashboardData'
 
 /**
  * Top navigation header for the Admin Dashboard reusing NotificationCenter.
  */
 export function AdminNavbar({ title, subtitle, user, onOpenSidebar, onLogout }) {
   const displayName = user?.name || 'Admin'
-  const initials = getInitials(displayName)
 
   return (
     <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
@@ -38,9 +37,7 @@ export function AdminNavbar({ title, subtitle, user, onOpenSidebar, onLogout }) 
         <NotificationCenter />
 
         <div className="hidden items-center gap-2.5 sm:flex">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-slate-800 to-brand-700 text-xs font-bold text-white shadow-xs">
-            {initials}
-          </span>
+          <ProfileAvatar src={user?.avatarUrl} name={displayName} size="sm" />
           <div className="max-w-[160px] text-left leading-tight">
             <p className="truncate text-sm font-semibold text-slate-900">
               {displayName}

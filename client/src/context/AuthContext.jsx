@@ -170,6 +170,12 @@ export function AuthProvider({ children }) {
     })
   }, [showToast])
 
+  const updateUser = useCallback((nextUser) => {
+    if (!isValidUser(nextUser)) return
+    setUser(nextUser)
+    userRef.current = nextUser
+  }, [])
+
   const value = useMemo(
     () => ({
       user,
@@ -181,6 +187,7 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      updateUser,
     }),
     [
       user,
@@ -191,6 +198,7 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      updateUser,
     ]
   )
 

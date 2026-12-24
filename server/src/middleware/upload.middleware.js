@@ -56,3 +56,55 @@ export const uploadReportPdf = (req, res, next) => {
     return next(err)
   })
 }
+
+const ALLOWED_IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp'])
+const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp'])
+
+const avatarFileFilter = (_req, file, callback) => {
+  const ext = path.extname(file.originalname || '').toLowerCase()
+  const mime = String(file.mimetype || '').toLowerCase()
+
+  if (!ALLOWED_IMAGE_EXTENSIONS.has(ext) || !ALLOWED_IMAGE_MIMES.has(mime)) {
+    return callback(
+      new ApiError(400, 'Only JPG, JPEG, PNG, and WebP image files are allowed')
+    )
+  }
+
+  return callback(null, true)
+}
+
+const avatarUploader = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: env.MAX_AVATAR_SIZE_BYTES,
+    files: 1,
+    fields: 2,
+  },
+  fileFilter: avatarFileFilter,
+}).single('avatar')
+
+/**
+ * Multer middleware accepting a single profile picture (max 5 MB) under field name "avatar".
+ * Buffers in memory first so magic-byte image content validation runs before storage.
+ */
+export const uploadAvatarImage = (req, res, next) => {
+  avatarUploader(req, res, (err) => {
+    if (!err) {
+      return next()
+    }
+
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return next(new ApiError(413, 'Profile picture must be 5 MB or smaller'))
+      }
+      if (err.code === 'LIMIT_FILE_COUNT' || err.code === 'LIMIT_UNEXPECTED_FILE') {
+        return next(
+          new ApiError(400, 'Please upload a single image under the field name "avatar"')
+        )
+      }
+      return next(new ApiError(400, 'Image upload failed. Please try again.'))
+    }
+
+    return next(err)
+  })
+}

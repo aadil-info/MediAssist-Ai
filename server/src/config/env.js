@@ -52,4 +52,12 @@ export const env = {
     Number.parseInt(process.env.REMINDER_WINDOW_HOURS, 10) || 24,
   REMINDER_SCHEDULER_ENABLED:
     process.env.REMINDER_SCHEDULER_ENABLED !== 'false',
+  AVATAR_STORAGE_PROVIDER: (process.env.AVATAR_STORAGE_PROVIDER || 'local').toLowerCase(),
+  AVATARS_DIR: process.env.AVATARS_DIR
+    ? path.resolve(process.env.AVATARS_DIR)
+    : path.join(serverRoot, 'storage', 'avatars'),
+  MAX_AVATAR_SIZE_BYTES: 5 * 1024 * 1024,
+  IMAGEKIT_PRIVATE_KEY: process.env.IMAGEKIT_PRIVATE_KEY || '',
+  IMAGEKIT_URL_ENDPOINT: process.env.IMAGEKIT_URL_ENDPOINT || '',
+  IMAGEKIT_FOLDER: process.env.IMAGEKIT_FOLDER || '/mediassist-avatars',
 }

@@ -8,6 +8,7 @@ import doctorRouter from './doctor.routes.js'
 import healthRouter from './health.routes.js'
 import notificationRouter from './notification.routes.js'
 import reportRouter from './report.routes.js'
+import userRouter from './user.routes.js'
 
 const apiRouter = Router()
 
@@ -37,5 +38,8 @@ apiRouter.use('/notifications', notificationRouter)
 
 // Admin Dashboard & Analytics routes
 apiRouter.use('/admin', adminRouter)
+
+// User Profile & Avatar routes
+apiRouter.use('/users', userRouter)
 
 export default apiRouter

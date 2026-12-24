@@ -1,7 +1,7 @@
 import { LogOut, Menu } from 'lucide-react'
 import { NotificationCenter } from '@/components/dashboard/NotificationCenter'
+import { ProfileAvatar } from '@/components/profile'
 import { Badge, Button } from '@/components/ui'
-import { getInitials } from '@/utils/dashboardData'
 
 /**
  * Sticky top header inside the Patient Dashboard shell.
@@ -15,7 +15,6 @@ export function DashboardNavbar({
   onLogout,
 }) {
   const displayName = user?.name || 'Patient'
-  const initials = getInitials(user?.name)
 
   return (
     <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
@@ -45,12 +44,7 @@ export function DashboardNavbar({
         <NotificationCenter />
 
         <div className="hidden items-center gap-2.5 sm:flex">
-          <span
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-teal-500 text-xs font-bold text-white shadow-xs"
-            aria-hidden="true"
-          >
-            {initials}
-          </span>
+          <ProfileAvatar src={user?.avatarUrl} name={displayName} size="sm" />
           <div className="max-w-[160px] text-left leading-tight">
             <p className="truncate text-sm font-semibold text-slate-900">
               {displayName}
@@ -73,12 +67,12 @@ export function DashboardNavbar({
           Logout
         </Button>
 
-        <span
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-teal-500 text-xs font-bold text-white sm:hidden"
-          title={displayName}
-        >
-          {initials}
-        </span>
+        <ProfileAvatar
+          src={user?.avatarUrl}
+          name={displayName}
+          size="sm"
+          className="sm:hidden"
+        />
       </div>
     </header>
   )

@@ -8,7 +8,6 @@ import {
   Loader2,
   LogOut,
   Plus,
-  ShieldAlert,
   Stethoscope,
   Trash2,
   UserRound,
@@ -17,8 +16,9 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { BrandLogo } from '@/components/common'
 import { DashboardNavbar, StatCard } from '@/components/dashboard'
-import { Alert, Badge, Button, Card, Input } from '@/components/ui'
+import { Alert, Badge, Button, Card } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
+import { ProfilePage } from '@/pages/ProfilePage'
 import { extractApiError } from '@/services/apiClient'
 import {
   listDoctorAppointmentsRequest,
@@ -519,93 +519,120 @@ export function DoctorDashboard() {
                 </Button>
               </div>
             </Card>
+          ) : doctor ? (
+            <ProfilePage
+              onDoctorProfileUpdated={(updatedDoc) => {
+                setDoctor(updatedDoc)
+                populateForm(updatedDoc, user?.name || '')
+              }}
+            />
           ) : (
             <Card className="p-6">
               <div className="mb-5 flex items-center justify-between gap-2">
                 <h2 className="text-base font-semibold text-slate-900">
-                  {doctor ? 'Edit Doctor Profile' : 'Create Doctor Profile'}
+                  Create Doctor Profile
                 </h2>
-                {doctor && !doctor.isVerified && (
-                  <Badge tone="neutral">
-                    <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                    Unverified
-                  </Badge>
-                )}
+                <Badge tone="blue">Step 1</Badge>
               </div>
-
               <form onSubmit={handleSaveProfile} className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  id="doc-name"
-                  label="Display Name"
-                  value={profileForm.name}
-                  onChange={(e) => setProfileForm((p) => ({ ...p, name: e.target.value }))}
-                  required
-                />
-                <Input
-                  id="doc-spec"
-                  label="Specialization"
-                  placeholder="e.g. Cardiology, General Medicine"
-                  value={profileForm.specialization}
-                  onChange={(e) =>
-                    setProfileForm((p) => ({ ...p, specialization: e.target.value }))
-                  }
-                  required
-                />
-                <Input
-                  id="doc-qual"
-                  label="Qualifications"
-                  placeholder="e.g. MBBS, MD"
-                  value={profileForm.qualifications}
-                  onChange={(e) =>
-                    setProfileForm((p) => ({ ...p, qualifications: e.target.value }))
-                  }
-                />
-                <Input
-                  id="doc-exp"
-                  label="Years of Experience"
-                  type="number"
-                  min={0}
-                  max={70}
-                  value={profileForm.experienceYears}
-                  onChange={(e) =>
-                    setProfileForm((p) => ({ ...p, experienceYears: e.target.value }))
-                  }
-                />
-                <Input
-                  id="doc-fee"
-                  label="Consultation Fee ($)"
-                  type="number"
-                  min={0}
-                  value={profileForm.consultationFee}
-                  onChange={(e) =>
-                    setProfileForm((p) => ({ ...p, consultationFee: e.target.value }))
-                  }
-                />
-                <Input
-                  id="doc-lang"
-                  label="Languages (comma-separated)"
-                  placeholder="English, Hindi"
-                  value={profileForm.languages}
-                  onChange={(e) =>
-                    setProfileForm((p) => ({ ...p, languages: e.target.value }))
-                  }
-                />
-                <Input
-                  id="doc-clinic"
-                  label="Clinic Name"
-                  value={profileForm.clinicName}
-                  onChange={(e) =>
-                    setProfileForm((p) => ({ ...p, clinicName: e.target.value }))
-                  }
-                />
-                <Input
-                  id="doc-address"
-                  label="Clinic Address"
-                  value={profileForm.clinicAddress}
-                  onChange={(e) =>
-                    setProfileForm((p) => ({ ...p, clinicAddress: e.target.value }))
-                  }
-                />
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-name" className="block text-sm font-medium text-slate-700">
+                    Display Name
+                  </label>
+                  <input
+                    id="doc-name"
+                    value={profileForm.name}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, name: e.target.value }))}
+                    required
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-spec" className="block text-sm font-medium text-slate-700">
+                    Specialization
+                  </label>
+                  <input
+                    id="doc-spec"
+                    placeholder="e.g. Cardiology, General Medicine"
+                    value={profileForm.specialization}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, specialization: e.target.value }))}
+                    required
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-qual" className="block text-sm font-medium text-slate-700">
+                    Qualifications
+                  </label>
+                  <input
+                    id="doc-qual"
+                    placeholder="e.g. MBBS, MD"
+                    value={profileForm.qualifications}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, qualifications: e.target.value }))}
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-exp" className="block text-sm font-medium text-slate-700">
+                    Years of Experience
+                  </label>
+                  <input
+                    id="doc-exp"
+                    type="number"
+                    min={0}
+                    max={70}
+                    value={profileForm.experienceYears}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, experienceYears: e.target.value }))}
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-fee" className="block text-sm font-medium text-slate-700">
+                    Consultation Fee ($)
+                  </label>
+                  <input
+                    id="doc-fee"
+                    type="number"
+                    min={0}
+                    value={profileForm.consultationFee}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, consultationFee: e.target.value }))}
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-lang" className="block text-sm font-medium text-slate-700">
+                    Languages (comma-separated)
+                  </label>
+                  <input
+                    id="doc-lang"
+                    placeholder="English, Hindi"
+                    value={profileForm.languages}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, languages: e.target.value }))}
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-clinic" className="block text-sm font-medium text-slate-700">
+                    Clinic Name
+                  </label>
+                  <input
+                    id="doc-clinic"
+                    value={profileForm.clinicName}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, clinicName: e.target.value }))}
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="doc-address" className="block text-sm font-medium text-slate-700">
+                    Clinic Address
+                  </label>
+                  <input
+                    id="doc-address"
+                    value={profileForm.clinicAddress}
+                    onChange={(e) => setProfileForm((p) => ({ ...p, clinicAddress: e.target.value }))}
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                  />
+                </div>
                 <div className="space-y-1.5 sm:col-span-2">
                   <label htmlFor="doc-bio" className="block text-sm font-medium text-slate-700">
                     Professional Bio
@@ -626,8 +653,6 @@ export function DoctorDashboard() {
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                         Saving…
                       </>
-                    ) : doctor ? (
-                      'Save Changes'
                     ) : (
                       'Create Profile'
                     )}

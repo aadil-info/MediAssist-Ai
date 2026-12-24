@@ -13,6 +13,14 @@ export const PUBLIC_REGISTRATION_ROLES = Object.freeze([
   USER_ROLES.DOCTOR,
 ])
 
+export const GENDER_VALUES = Object.freeze([
+  '',
+  'male',
+  'female',
+  'other',
+  'prefer_not_to_say',
+])
+
 const SALT_ROUNDS = 12
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -21,6 +29,7 @@ const sanitizeTransform = (_doc, ret) => {
   delete ret._id
   delete ret.__v
   delete ret.password
+  delete ret.avatarKey
   return ret
 }
 
@@ -58,6 +67,44 @@ const userSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true,
+    },
+    phone: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: [25, 'Phone number cannot exceed 25 characters'],
+    },
+    age: {
+      type: Number,
+      default: null,
+      min: [0, 'Age cannot be negative'],
+      max: [120, 'Age cannot exceed 120'],
+    },
+    gender: {
+      type: String,
+      enum: {
+        values: GENDER_VALUES,
+        message: 'Gender must be male, female, other, or prefer_not_to_say',
+      },
+      default: '',
+    },
+    address: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: [250, 'Address cannot exceed 250 characters'],
+    },
+    avatarUrl: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: [500, 'Avatar URL cannot exceed 500 characters'],
+    },
+    // Internal storage key (filename or cloud fileId); never exposed in API JSON
+    avatarKey: {
+      type: String,
+      default: '',
+      select: false,
     },
   },
   {

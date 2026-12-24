@@ -8,11 +8,9 @@ import {
   CalendarX2,
   Clock,
   FileText,
-  Mail,
   ShieldCheck,
   Sparkles,
   Stethoscope,
-  UserRound,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -21,18 +19,18 @@ import {
   Sidebar,
   StatCard,
 } from '@/components/dashboard'
-import { Alert, Badge, Button, Card } from '@/components/ui'
+import { Badge, Button, Card } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { AIHealthAssistant } from '@/pages/AIHealthAssistant'
 import { FindDoctors } from '@/pages/FindDoctors'
 import { MedicalReports } from '@/pages/MedicalReports'
 import { MyAppointments } from '@/pages/MyAppointments'
+import { ProfilePage } from '@/pages/ProfilePage'
 import { listMyAppointmentsRequest } from '@/services/appointmentService'
 import { listReportsRequest } from '@/services/reportService'
 import { ROUTES } from '@/utils/constants'
 import {
   DASHBOARD_SECTIONS,
-  getInitials,
   SIDEBAR_NAV_ITEMS,
 } from '@/utils/dashboardData'
 
@@ -291,90 +289,6 @@ function OverviewView({ user, onNavigateSection, overviewRefreshKey }) {
   )
 }
 
-function ProfileView({ user }) {
-  const joinedDate = user?.createdAt
-    ? new Date(user.createdAt).toLocaleDateString(undefined, {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
-    : null
-
-  return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <Card className="p-6 sm:p-8">
-        <div className="flex flex-col gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-teal-500 text-xl font-bold text-white shadow-xs">
-            {getInitials(user?.name)}
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">
-                {user?.name || 'Patient'}
-              </h2>
-              <Badge tone="teal" className="capitalize">
-                {user?.role || 'patient'}
-              </Badge>
-            </div>
-            <p className="mt-1 text-sm text-slate-500">{user?.email}</p>
-          </div>
-        </div>
-
-        <dl className="mt-6 grid gap-5 sm:grid-cols-2">
-          <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
-              <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
-              Full Name
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-slate-900">
-              {user?.name || '—'}
-            </dd>
-          </div>
-
-          <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              Email Address
-            </dt>
-            <dd className="mt-1 truncate text-sm font-semibold text-slate-900">
-              {user?.email || '—'}
-            </dd>
-          </div>
-
-          <div>
-            <dt className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Account Status
-            </dt>
-            <dd className="mt-1">
-              <Badge tone={user?.isActive === false ? 'neutral' : 'teal'}>
-                {user?.isActive === false ? 'Inactive' : 'Active'}
-              </Badge>
-            </dd>
-          </div>
-
-          {joinedDate && (
-            <div>
-              <dt className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                Member Since
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-slate-900">
-                {joinedDate}
-              </dd>
-            </div>
-          )}
-        </dl>
-      </Card>
-
-      <Alert variant="info" title="Privacy Notice">
-        Account information is loaded directly from your authenticated session.
-        Sensitive medical information is never stored in browser storage.
-      </Alert>
-    </div>
-  )
-}
-
 const SECTION_EMPTY_STATES = {}
 
 /**
@@ -433,7 +347,7 @@ export function PatientDashboard() {
     }
 
     if (activeSection === DASHBOARD_SECTIONS.PROFILE) {
-      return <ProfileView user={user} />
+      return <ProfilePage />
     }
 
     const emptyConfig = SECTION_EMPTY_STATES[activeSection]
