@@ -64,7 +64,7 @@ export const KEY_FEATURES = [
     accent: 'blue',
     title: 'AI-Assisted Documentation',
     description:
-      'Clean, structured note workspaces crafted to cut repetitive charting time once intelligent services are connected.',
+      'Clean, structured note workspaces built to reduce repetitive charting time.',
   },
   {
     id: 'scheduling',
@@ -145,7 +145,7 @@ export const WHY_CHOOSE_POINTS = [
     iconName: 'Lock',
     title: 'Privacy by Architecture',
     description:
-      'Clear separation of routes, state, and future API services keeps security boundaries straightforward.',
+      'Clear separation of routes, state, and backend services keeps security boundaries straightforward.',
   },
   {
     id: 'clarity',
@@ -159,7 +159,7 @@ export const WHY_CHOOSE_POINTS = [
     iconName: 'Layers',
     title: 'Modular & Scalable',
     description:
-      'Reusable React UI primitives and structured architecture ready for authentication, dashboards, and MERN APIs.',
+      'Reusable React UI primitives structured for secure, role-based healthcare workflows.',
   },
 ]
 

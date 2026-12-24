@@ -157,11 +157,10 @@ export function MyAppointments({ onBrowseDoctors, onStatusChanged }) {
                           Cancel this appointment?
                         </span>
                         <Button
-                          variant="outline"
+                          variant="danger"
                           size="sm"
                           disabled={isBusy}
                           onClick={() => handleCancel(appt.id)}
-                          className="border-rose-300 bg-rose-600 text-white hover:bg-rose-700"
                         >
                           {isBusy ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

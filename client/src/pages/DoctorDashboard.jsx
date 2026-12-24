@@ -232,7 +232,12 @@ export function DoctorDashboard() {
               Doctor Portal
             </Badge>
           </div>
-          <Button variant="outline" size="sm" onClick={handleRequestLogout}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleRequestLogout}
+            className="sm:hidden"
+          >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Logout
           </Button>
@@ -547,10 +552,11 @@ export function DoctorDashboard() {
                   </label>
                   <input
                     id="doc-name"
+                    placeholder="Enter your full name"
                     value={profileForm.name}
                     onChange={(e) => setProfileForm((p) => ({ ...p, name: e.target.value }))}
                     required
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -559,11 +565,11 @@ export function DoctorDashboard() {
                   </label>
                   <input
                     id="doc-spec"
-                    placeholder="e.g. Cardiology, General Medicine"
+                    placeholder="Enter your specialization"
                     value={profileForm.specialization}
                     onChange={(e) => setProfileForm((p) => ({ ...p, specialization: e.target.value }))}
                     required
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -572,10 +578,10 @@ export function DoctorDashboard() {
                   </label>
                   <input
                     id="doc-qual"
-                    placeholder="e.g. MBBS, MD"
+                    placeholder="Enter your qualifications (e.g. MBBS, MD)"
                     value={profileForm.qualifications}
                     onChange={(e) => setProfileForm((p) => ({ ...p, qualifications: e.target.value }))}
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -607,14 +613,14 @@ export function DoctorDashboard() {
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="doc-lang" className="block text-sm font-medium text-slate-700">
-                    Languages (comma-separated)
+                    Languages
                   </label>
                   <input
                     id="doc-lang"
-                    placeholder="English, Hindi"
+                    placeholder="Enter languages separated by commas"
                     value={profileForm.languages}
                     onChange={(e) => setProfileForm((p) => ({ ...p, languages: e.target.value }))}
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -623,9 +629,10 @@ export function DoctorDashboard() {
                   </label>
                   <input
                     id="doc-clinic"
+                    placeholder="Enter clinic name"
                     value={profileForm.clinicName}
                     onChange={(e) => setProfileForm((p) => ({ ...p, clinicName: e.target.value }))}
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -634,9 +641,10 @@ export function DoctorDashboard() {
                   </label>
                   <input
                     id="doc-address"
+                    placeholder="Enter clinic address"
                     value={profileForm.clinicAddress}
                     onChange={(e) => setProfileForm((p) => ({ ...p, clinicAddress: e.target.value }))}
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
@@ -647,9 +655,10 @@ export function DoctorDashboard() {
                     id="doc-bio"
                     rows={3}
                     maxLength={1000}
+                    placeholder="Write a brief professional bio"
                     value={profileForm.bio}
                     onChange={(e) => setProfileForm((p) => ({ ...p, bio: e.target.value }))}
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div className="flex justify-end sm:col-span-2">

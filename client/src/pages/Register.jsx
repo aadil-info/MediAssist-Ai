@@ -146,7 +146,7 @@ export function Register() {
                     Create your account
                   </h1>
                   <p className="mt-2 text-sm text-slate-600">
-                    Join MediAssist AI as a patient or clinician.
+                    Create a patient or doctor account.
                   </p>
                 </div>
 
@@ -167,7 +167,7 @@ export function Register() {
                     name="name"
                     label="Full name"
                     type="text"
-                    placeholder="Dr. Sarah Patel"
+                    placeholder="Enter your full name"
                     autoComplete="name"
                     icon={User}
                     value={formValues.name}
@@ -191,7 +191,7 @@ export function Register() {
                     name="email"
                     label="Email address"
                     type="email"
-                    placeholder="sarah@clinic.org"
+                    placeholder="Enter your email address"
                     autoComplete="email"
                     icon={Mail}
                     value={formValues.email}
@@ -204,7 +204,7 @@ export function Register() {
                     name="password"
                     label="Password"
                     type="password"
-                    placeholder="Create a strong password"
+                    placeholder="Enter your password"
                     autoComplete="new-password"
                     icon={Lock}
                     helperText="Minimum 8 characters with at least one letter and one number."
@@ -218,7 +218,7 @@ export function Register() {
                     name="confirmPassword"
                     label="Confirm password"
                     type="password"
-                    placeholder="Re-enter your password"
+                    placeholder="Confirm your password"
                     autoComplete="new-password"
                     icon={Lock}
                     value={formValues.confirmPassword}

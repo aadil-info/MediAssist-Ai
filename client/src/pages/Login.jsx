@@ -108,7 +108,7 @@ export function Login() {
                 Sign in to your workspace
               </h1>
               <p className="mt-2 text-sm text-slate-600">
-                Enter your clinic credentials to continue to MediAssist AI.
+                Enter your email and password to continue.
               </p>
             </div>
 
@@ -135,7 +135,7 @@ export function Login() {
                 name="email"
                 label="Email address"
                 type="email"
-                placeholder="name@clinic.org"
+                placeholder="Enter your email address"
                 autoComplete="email"
                 icon={Mail}
                 value={formValues.email}
@@ -148,7 +148,7 @@ export function Login() {
                 name="password"
                 label="Password"
                 type="password"
-                placeholder="••••••••"
+                placeholder="Enter your password"
                 autoComplete="current-password"
                 icon={Lock}
                 value={formValues.password}

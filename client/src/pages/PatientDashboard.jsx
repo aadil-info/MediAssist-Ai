@@ -105,8 +105,7 @@ function OverviewView({ user, onNavigateSection, overviewRefreshKey }) {
               Welcome back, {user?.name || 'Patient'}
             </h2>
             <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-600">
-              Here is an overview of your appointments, medical reports, and care
-              tools inside MediAssist AI.
+              Track your appointments, medical reports, and care tools.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -290,8 +289,6 @@ function OverviewView({ user, onNavigateSection, overviewRefreshKey }) {
   )
 }
 
-const SECTION_EMPTY_STATES = {}
-
 /**
  * Full Patient Dashboard protected to authenticated patient accounts.
  * Reads patient profile directly from AuthContext without hardcoding real data.
@@ -356,31 +353,6 @@ export function PatientDashboard() {
 
     if (activeSection === DASHBOARD_SECTIONS.PROFILE) {
       return <ProfilePage />
-    }
-
-    const emptyConfig = SECTION_EMPTY_STATES[activeSection]
-    if (emptyConfig) {
-      return (
-        <Card className="p-6 sm:p-10">
-          <div className="mb-4 flex justify-center">
-            <Badge tone="sky">{emptyConfig.badge}</Badge>
-          </div>
-          <EmptyState
-            icon={emptyConfig.icon}
-            title={emptyConfig.title}
-            description={emptyConfig.description}
-            action={
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setActiveSection(DASHBOARD_SECTIONS.OVERVIEW)}
-              >
-                Back to Overview
-              </Button>
-            }
-          />
-        </Card>
-      )
     }
 
     return null

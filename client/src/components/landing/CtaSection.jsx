@@ -2,7 +2,8 @@ import { ArrowRight } from 'lucide-react'
 import { Button, Container } from '@/components/ui'
 import { ROUTES } from '@/utils/constants'
 
-/**Closing blue-to-teal gradient conversion banner with Register and Login CTAs.
+/**
+ * Closing blue-to-teal gradient conversion banner with Register and Login CTAs.
  */
 export function CtaSection() {
   return (
@@ -19,10 +20,8 @@ export function CtaSection() {
               Start building your calmer clinic workflow
             </h2>
             <p className="mt-4 text-base leading-relaxed text-blue-50 sm:text-lg">
- * 
-              Explore the MediAssist AI interface foundation today. Full account
-              authentication, backend services, and AI features will connect seamlessly
-              in the next stage.
+              Manage appointments, review medical reports, and coordinate care in
+              one secure workspace.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button

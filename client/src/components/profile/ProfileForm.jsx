@@ -157,7 +157,7 @@ export function ProfileForm({
             Personal Information
           </h3>
           <p className="text-xs text-slate-500">
-            Email and account role are read-only for security.
+            Email and role cannot be changed.
           </p>
         </div>
 
@@ -294,6 +294,7 @@ export function ProfileForm({
               id="profile-name"
               name="name"
               label="Full name"
+              placeholder="Enter your full name"
               value={form.name}
               onChange={handleChange}
               error={errors.name}
@@ -303,7 +304,7 @@ export function ProfileForm({
               id="profile-phone"
               name="phone"
               label="Phone number"
-              placeholder="+1 555 123 4567"
+              placeholder="Enter your phone number"
               value={form.phone}
               onChange={handleChange}
               error={errors.phone}
@@ -314,6 +315,7 @@ export function ProfileForm({
               name="age"
               label="Age"
               type="number"
+              placeholder="Enter your age"
               min={0}
               max={120}
               value={form.age}
@@ -335,6 +337,7 @@ export function ProfileForm({
                 id="profile-address"
                 name="address"
                 label="Address"
+                placeholder="Enter your address"
                 value={form.address}
                 onChange={handleChange}
                 error={errors.address}
@@ -353,6 +356,7 @@ export function ProfileForm({
                   id="profile-spec"
                   name="specialization"
                   label="Specialization"
+                  placeholder="Enter your specialization"
                   value={form.specialization}
                   onChange={handleChange}
                   error={errors.specialization}
@@ -362,7 +366,7 @@ export function ProfileForm({
                   id="profile-qual"
                   name="qualifications"
                   label="Qualifications"
-                  placeholder="MBBS, MD"
+                  placeholder="Enter your qualifications (e.g. MBBS, MD)"
                   value={form.qualifications}
                   onChange={handleChange}
                   disabled={isSaving}
@@ -372,6 +376,7 @@ export function ProfileForm({
                   name="experienceYears"
                   label="Years of experience"
                   type="number"
+                  placeholder="Enter years of experience"
                   min={0}
                   max={70}
                   value={form.experienceYears}
@@ -383,6 +388,7 @@ export function ProfileForm({
                   name="consultationFee"
                   label="Consultation fee ($)"
                   type="number"
+                  placeholder="Enter consultation fee"
                   min={0}
                   value={form.consultationFee}
                   onChange={handleChange}
@@ -392,6 +398,7 @@ export function ProfileForm({
                   id="profile-clinic"
                   name="clinicName"
                   label="Clinic name"
+                  placeholder="Enter clinic name"
                   value={form.clinicName}
                   onChange={handleChange}
                   disabled={isSaving}
@@ -400,6 +407,7 @@ export function ProfileForm({
                   id="profile-clinic-address"
                   name="clinicAddress"
                   label="Clinic address"
+                  placeholder="Enter clinic address"
                   value={form.clinicAddress}
                   onChange={handleChange}
                   disabled={isSaving}
@@ -408,8 +416,8 @@ export function ProfileForm({
                   <Input
                     id="profile-languages"
                     name="languages"
-                    label="Languages (comma-separated)"
-                    placeholder="English, Hindi"
+                    label="Languages"
+                    placeholder="Enter languages separated by commas"
                     value={form.languages}
                     onChange={handleChange}
                     disabled={isSaving}
@@ -427,10 +435,11 @@ export function ProfileForm({
                     name="bio"
                     rows={3}
                     maxLength={1000}
+                    placeholder="Write a brief professional bio"
                     value={form.bio}
                     onChange={handleChange}
                     disabled={isSaving}
-                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-slate-50"
+                    className="block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-slate-50"
                   />
                 </div>
               </>

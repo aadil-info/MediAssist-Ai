@@ -131,7 +131,7 @@ export function DoctorManagement() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search doctors by name or specialization…"
+              placeholder="Search doctors by name or specialization"
               className="block w-full rounded-lg border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
           </div>
@@ -300,7 +300,7 @@ export function DoctorManagement() {
               maxLength={400}
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
-              placeholder="e.g. Missing medical license number or clinic verification details…"
+              placeholder="Enter reason for rejection"
               className="mt-4 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
             <div className="mt-4 flex justify-end gap-2">
@@ -308,13 +308,12 @@ export function DoctorManagement() {
                 Cancel
               </Button>
               <Button
-                variant="outline"
+                variant="danger"
                 size="sm"
                 disabled={!rejectionReason.trim() || busyId === rejectTarget.id}
                 onClick={() =>
                   handleVerification(rejectTarget, 'rejected', rejectionReason.trim())
                 }
-                className="border-rose-300 bg-rose-600 text-white hover:bg-rose-700"
               >
                 Confirm Rejection
               </Button>

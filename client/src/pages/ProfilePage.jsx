@@ -166,7 +166,7 @@ export function ProfilePage({ onDoctorProfileUpdated }) {
               My Profile
             </h2>
             <p className="text-xs text-slate-500">
-              Manage your photo and account information securely.
+              Update your photo and account details.
             </p>
           </div>
           <Badge tone="teal" className="capitalize">

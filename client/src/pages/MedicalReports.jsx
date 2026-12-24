@@ -108,14 +108,13 @@ function ReportViewer({ report, onDelete, isDeleting }) {
             <div className="flex items-center gap-2">
               <span className="text-xs font-medium text-rose-700">Delete permanently?</span>
               <Button
-                variant="outline"
+                variant="danger"
                 size="sm"
                 disabled={isDeleting}
                 onClick={async () => {
                   await onDelete(report.id)
                   setConfirmDelete(false)
                 }}
-                className="border-rose-300 bg-rose-600 text-white hover:bg-rose-700"
               >
                 {isDeleting ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

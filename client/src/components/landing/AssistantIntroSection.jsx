@@ -30,7 +30,7 @@ export function AssistantIntroSection() {
                     </p>
                   </div>
                 </div>
-                <Badge tone="teal">Concept Preview</Badge>
+                <Badge tone="teal">Sample View</Badge>
               </div>
 
               <div className="space-y-4 p-6">
@@ -68,7 +68,7 @@ export function AssistantIntroSection() {
 
                 <div className="flex items-center gap-2 rounded-lg bg-brand-50/70 px-3.5 py-2.5 text-xs text-brand-800">
                   <ShieldAlert className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-                  Static UI example — live AI integration is planned for a later phase.
+                  Illustrative example — AI guidance supports, and never replaces, licensed clinicians.
                 </div>
               </div>
             </Card>

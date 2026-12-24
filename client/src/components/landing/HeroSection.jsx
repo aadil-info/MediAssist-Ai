@@ -78,7 +78,7 @@ export function HeroSection() {
                       MediAssist Workspace Preview
                     </span>
                   </div>
-                  <Badge tone="blue">UI Preview</Badge>
+                  <Badge tone="blue">Workspace Preview</Badge>
                 </div>
 
                 <div className="space-y-3 p-5 sm:p-6">

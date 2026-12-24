@@ -41,7 +41,7 @@ export const SIDEBAR_NAV_ITEMS = [
   {
     id: DASHBOARD_SECTIONS.PROFILE,
     label: 'My Profile',
-    subtitle: 'Account details loaded from your session',
+    subtitle: 'Manage your photo and account details',
     iconName: 'UserRound',
   },
 ]

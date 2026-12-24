@@ -26,7 +26,7 @@ export const ADMIN_SECTIONS = [
   {
     id: 'analytics',
     label: 'Analytics',
-    subtitle: 'Real-time database aggregation trends',
+    subtitle: 'Platform usage and activity trends',
     iconName: 'BarChart3',
   },
 ]

@@ -169,7 +169,7 @@ export function AppointmentBooking({ doctor, onBooked }) {
           Book an Appointment
         </h3>
         <p className="mt-0.5 text-xs text-slate-500">
-          All times are validated server-side in UTC against real availability.
+          All appointment times are shown in UTC.
         </p>
       </div>
 
@@ -286,9 +286,12 @@ export function AppointmentBooking({ doctor, onBooked }) {
             maxLength={400}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            placeholder="Brief note for the doctor (avoid sensitive identifiers)…"
+            placeholder="Describe your symptoms or reason for visit"
             className="block w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
           />
+          <p className="text-xs text-slate-500">
+            Avoid including sensitive personal identifiers.
+          </p>
         </div>
 
         <Button

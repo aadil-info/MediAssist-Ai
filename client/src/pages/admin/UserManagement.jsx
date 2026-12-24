@@ -111,7 +111,7 @@ export function UserManagement() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search users by name or email…"
+              placeholder="Search users by name or email"
               className="block w-full rounded-lg border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
           </div>
@@ -336,15 +336,10 @@ export function UserManagement() {
                 Cancel
               </Button>
               <Button
-                variant={confirmTarget.isActive ? 'outline' : 'teal'}
+                variant={confirmTarget.isActive ? 'danger' : 'teal'}
                 size="sm"
                 disabled={busyId === confirmTarget.id}
                 onClick={() => handleToggleStatus(confirmTarget)}
-                className={
-                  confirmTarget.isActive
-                    ? 'border-rose-300 bg-rose-600 text-white hover:bg-rose-700'
-                    : ''
-                }
               >
                 {busyId === confirmTarget.id ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

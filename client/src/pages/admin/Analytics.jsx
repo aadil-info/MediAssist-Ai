@@ -84,7 +84,7 @@ export function Analytics() {
             Platform Analytics
           </h2>
           <p className="text-xs text-slate-500">
-            Live metrics aggregated directly from MongoDB (no sample data).
+            Live metrics from platform activity.
           </p>
         </div>
 

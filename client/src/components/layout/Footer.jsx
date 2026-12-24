@@ -60,7 +60,7 @@ export function Footer() {
           <p>
             © {CURRENT_YEAR} {APP_CONFIG.name}. All rights reserved.
           </p>
-          <p>Frontend UI foundation — backend, auth & AI APIs not yet connected.</p>
+          <p>Educational AI support — not a substitute for professional medical care.</p>
         </div>
       </Container>
     </footer>
